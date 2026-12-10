@@ -1,9 +1,7 @@
-<script>
-	export let status: string;
-	export let error: Error;
-	
-	const mode = process.env.NODE_ENV;
-	const dev = mode === "development";
+<script lang="ts">
+	import { page } from "$app/state";
+
+	const dev = import.meta.env.DEV;
 </script>
 
 <style>
@@ -14,7 +12,7 @@
 		align-items: center;
 		justify-content: center;
 	}
-	
+
 	h1, h2 {
 		color: #C81E1E;
 	}
@@ -28,10 +26,10 @@
 </style>
 
 <section>
-	<h1>{error.message}</h1>
-	<h2>{status}</h2>
+	<h1>{page.error?.message ?? "Error"}</h1>
+	<h2>{page.status}</h2>
 </section>
 
-{#if dev && error.stack}
-	<pre>{error.stack}</pre>
+{#if dev}
+	<pre>{page.error?.message}</pre>
 {/if}

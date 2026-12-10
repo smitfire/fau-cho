@@ -1,17 +1,17 @@
 {
-    "extends": "@tsconfig/svelte/tsconfig.json",
-    "include": ["src/**/*"],
-    "exclude": [
-        "node_modules/**/*",
-        "__sapper__/**/*",
-        "public/**/*"
-    ],
-    "compilerOptions": {
-        "esModuleInterop": true,
-        "allowSyntheticDefaultImports": true,
-        "strict": true,
-        "lib": ["DOM", "WebWorker"],
-        "types": ["svelte", "node", "sapper/runtime"],
-        "typeRoots": [ "./node_modules/@types" ]
-    }
+  "extends": "$app/tsconfig",
+  "include": [
+    "src",
+    "*"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "strict": true
+  }
 }

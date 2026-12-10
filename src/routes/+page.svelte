@@ -1,6 +1,7 @@
-<script>
-import {a} from './example'
-export let dest: string = 'world'
+<script lang="ts">
+	import { a } from "./example";
+
+	let { dest = "world" }: { dest?: string } = $props();
 </script>
 
 <style>
